@@ -1,0 +1,288 @@
+﻿<Page x:Class="Coins.Views.Main.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:conv="clr-namespace:Coins.Converters"
+      xmlns:charts="clr-namespace:Coins.Views.Main.Statistics.Charts">
+
+    <Page.Resources>
+        <conv:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="24"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <ui:TextBlock x:Name="WelcomeText"
+                              FontTypography="Title"
+                              Margin="0,0,0,4"/>
+
+                <ui:TextBlock Text="Ваши финансы"
+                              Appearance="Secondary"
+                              Margin="0,0,0,24"
+                              FontWeight="Bold"/>
+
+                <ui:Card Padding="24"
+                         Margin="0,0,0,20">
+                    <StackPanel>
+                        <ui:TextBlock x:Name="WalletNameTitle"
+                                      Text="Общий баланс"
+                                      Appearance="Tertiary"
+                                      FontSize="14"/>
+
+                        <StackPanel Orientation="Horizontal"
+                                    VerticalAlignment="Center"
+                                    Margin="0,8,0,24">
+                            <ui:TextBlock x:Name="TotalBalanceText"
+                                          Text="0.00 ₽"
+                                          FontTypography="Display"
+                                          FontWeight="Bold"
+                                          VerticalAlignment="Center"/>
+
+                            <Border x:Name="NegativeBalanceBadge"
+                                    Background="#FFF1F1"
+                                    BorderBrush="#D13438"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="12,6"
+                                    Margin="20,0,0,0"
+                                    Visibility="Collapsed">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Symbol="Warning24"
+                                                   Foreground="#D13438"
+                                                   Margin="0,0,8,0"
+                                                   VerticalAlignment="Center" />
+                                    <ui:TextBlock Text="Отрицательный баланс"
+                                                  Foreground="#D13438"
+                                                  FontSize="14"
+                                                  FontWeight="SemiBold"
+                                                  VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <UniformGrid Columns="3"
+                                     Height="50">
+                            <ui:Button Margin="4"
+                                       Click="AddExpense_Click"
+                                       Appearance="Secondary"
+                                       HorizontalAlignment="Stretch">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Symbol="ArrowDownload24"
+                                                   Margin="0,0,5,0"
+                                                   Foreground="#D13438"/>
+                                    <ui:TextBlock Text="Расход"
+                                                  FontWeight="Bold"
+                                                  Foreground="#D13438"/>
+                                </StackPanel>
+                            </ui:Button>
+
+                            <ui:Button Margin="4"
+                                       Appearance="Secondary"
+                                       HorizontalAlignment="Stretch"
+                                       Click="AddIncome_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Symbol="ArrowUpload24"
+                                                   Margin="0,0,5,0"
+                                                   Foreground="#107C10"/>
+                                    <ui:TextBlock Text="Доход"
+                                                  FontWeight="Bold"
+                                                  Foreground="#107C10"/>
+                                </StackPanel>
+                            </ui:Button>
+
+                            <ui:Button Margin="4"
+                                       x:Name="Transfer"
+                                       Click="Transfer_Click"
+                                       HorizontalAlignment="Stretch">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Symbol="ArrowSwap24"
+                                                   Margin="0,0,5,0"/>
+                                    <ui:TextBlock Text="Перевод"
+                                                  FontWeight="Bold"/>
+                                </StackPanel>
+                            </ui:Button>
+                        </UniformGrid>
+                    </StackPanel>
+                </ui:Card>
+
+                <Grid Margin="0,0,0,10">
+                    <ui:TextBlock Text="Последние операции"
+                                  FontTypography="Subtitle"
+                                  VerticalAlignment="Center"/>
+
+                    <ui:Button HorizontalAlignment="Right"
+                               Click="ManageCategories_Click"
+                               Appearance="Primary">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Grid24"
+                                           Margin="0,0,5,0"/>
+                            <ui:TextBlock Text="Категории"/>
+                        </StackPanel>
+                    </ui:Button>
+                </Grid>
+
+                <ItemsControl x:Name="TransactionsList"
+                              Margin="0,12,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ui:Card Padding="12"
+                                     Margin="0,0,0,8"
+                                     MouseLeftButtonUp="TransactionItem_MouseLeftButtonUp">
+                                <ui:Card.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Копировать"
+                                                  Click="CopyTransaction_Click">
+                                            <MenuItem.Icon>
+                                                <ui:SymbolIcon Symbol="Copy24"/>
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+
+                                        <MenuItem Header="Редактировать"
+                                                  Click="EditTransaction_Click">
+                                            <MenuItem.Icon>
+                                                <ui:SymbolIcon Symbol="Edit24"/>
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+
+                                        <Separator/>
+
+                                        <MenuItem Header="Удалить"
+                                                  Click="DeleteTransaction_Click"
+                                                  Foreground="#D13438">
+                                            <MenuItem.Icon>
+                                                <ui:SymbolIcon Symbol="Delete24"
+                                                               Foreground="#D13438"/>
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                    </ContextMenu>
+                                </ui:Card.ContextMenu>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <StackPanel Grid.Row="0"
+                                                Grid.Column="0"
+                                                Orientation="Horizontal">
+                                        <ui:TextBlock Text="{Binding Title}"
+                                                      FontWeight="SemiBold"
+                                                      FontSize="14"/>
+                                        <ui:TextBlock Text="{Binding Date}"
+                                                      Appearance="Tertiary"
+                                                      FontSize="11"
+                                                      Margin="8,0,0,0"
+                                                      VerticalAlignment="Center"/>
+                                    </StackPanel>
+
+                                    <ui:TextBlock Grid.Row="0"
+                                                  Grid.Column="1"
+                                                  Text="{Binding Amount}"
+                                                  FontWeight="Bold"
+                                                  FontSize="15"
+                                                  Foreground="{Binding AmountBrush}"/>
+
+                                    <ui:TextBlock Grid.Row="1"
+                                                  Grid.Column="0"
+                                                  Grid.ColumnSpan="2"
+                                                  Text="{Binding Description}"
+                                                  Appearance="Secondary"
+                                                  FontSize="12"
+                                                  Margin="0,4,0,0"
+                                                  Visibility="{Binding Description, Converter={StaticResource StringToVisibilityConverter}}"/>
+                                </Grid>
+                            </ui:Card>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" />
+
+            <StackPanel Grid.Column="2">
+                <ui:Card x:Name="ChartCard"
+                         Cursor="Hand"
+                         MouseLeftButtonDown="ChartCard_MouseLeftButtonDown"
+                         Margin="0,0,0,24">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                            <ui:TextBlock Text="Расходы за месяц"
+                                          FontWeight="SemiBold"/>
+                            <ui:SymbolIcon Symbol="DataUsage24"
+                                           HorizontalAlignment="Right"/>
+                        </Grid>
+                        <charts:CategoryChartControl x:Name="MiniChart"
+                                                     Height="200"/>
+                    </StackPanel>
+                </ui:Card>
+
+                <ui:Card x:Name="WalletsCard"
+                         Cursor="Hand"
+                         MouseLeftButtonDown="WalletsCard_MouseLeftButtonDown">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,16">
+                            <ui:TextBlock Text="Мои кошельки"
+                                          FontTypography="Subtitle"
+                                          FontSize="16"/>
+                            <ui:Button Content="+"
+                                       FontSize="20"
+                                       HorizontalAlignment="Right"
+                                       Click="AddWallet_Click"
+                                       Padding="0"
+                                       Width="30"
+                                       Height="30"/>
+                        </Grid>
+
+                        <ItemsControl x:Name="WalletsListShort">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Height="50"
+                                          Background="Transparent">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <ui:SymbolIcon Symbol="Wallet24"
+                                                       Margin="0,0,10,0"
+                                                       VerticalAlignment="Center"/>
+
+                                        <ui:TextBlock Grid.Column="1"
+                                                      Text="{Binding Name}"
+                                                      VerticalAlignment="Center"
+                                                      TextTrimming="CharacterEllipsis"/>
+
+                                        <StackPanel Grid.Column="2"
+                                                    Orientation="Horizontal"
+                                                    VerticalAlignment="Center">
+                                            <ui:TextBlock Text="{Binding Balance, StringFormat={}{0:N2}}"
+                                                          FontWeight="SemiBold"/>
+                                            <ui:TextBlock Text="{Binding Currency}"
+                                                          Margin="4,0,0,0"
+                                                          Appearance="Tertiary"
+                                                          FontSize="12"
+                                                          VerticalAlignment="Bottom"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ui:Card>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

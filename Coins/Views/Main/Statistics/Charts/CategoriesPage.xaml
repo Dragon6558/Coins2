@@ -1,0 +1,28 @@
+﻿<Page x:Class="Coins.Views.Main.Statistics.Charts.CategoriesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+      Background="Transparent">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <ui:ToggleSwitch x:Name="PercentToggle"
+                         Content="Показывать в %"
+                         IsChecked="False"
+                         Checked="PercentToggle_Toggled"
+                         Unchecked="PercentToggle_Toggled"
+                         HorizontalAlignment="Right"
+                         Margin="0,0,10,10"/>
+
+        <lvc:PieChart Grid.Row="1"
+                      Series="{Binding CategorySeries}"
+                      LegendPosition="Right"
+                      TooltipPosition="Hidden"
+                      Background="Transparent"/>
+    </Grid>
+</Page>

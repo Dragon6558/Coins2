@@ -1,0 +1,74 @@
+﻿<ui:FluentWindow x:Class="Coins.Views.Main.IncomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:conv="clr-namespace:Coins.Converters"
+        Width="400" Height="580"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Loaded="IncomeWindow_Loaded"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Window.Resources>
+        <conv:WalletTypeToSymbolConverter x:Key="WalletSymbolConv"/>
+        <conv:WalletTypeToColorConverter x:Key="WalletColorConv"/>
+        <conv:HexToBrushConverter x:Key="HexToBrushConverter"/>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Новый доход" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+
+            <ui:NumberBox x:Name="AmountBox"
+                          PlaceholderText="Сумма"
+                          HorizontalAlignment="Stretch"
+                          Margin="0,0,0,12"/>
+
+            <TextBlock Text="Кошелёк" FontSize="12" Opacity="0.7" Margin="0,0,0,6"/>
+            <Border
+                    Padding="12" CornerRadius="8" BorderThickness="1"
+                    Margin="0,0,0,12">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="24" Height="24" CornerRadius="4" Margin="0,0,10,0"
+                                Background="{Binding SelectedWallet.Type, Converter={StaticResource WalletColorConv}}">
+                            <ui:FontIcon Glyph="{Binding SelectedWallet.Type, Converter={StaticResource WalletSymbolConv}}"
+                                         FontSize="12" Foreground="White"/>
+                        </Border>
+                        <TextBlock Text="{Binding SelectedWallet.Name}"
+                                   VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    </StackPanel>
+                    <ui:Button Content="Изменить"
+                               Appearance="Primary"
+                               HorizontalAlignment="Right"
+                               Padding="8,4"
+                               Click="ChangeWallet_Click"/>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="Дата" FontSize="12" Opacity="0.7" Margin="0,0,0,4"/>
+            <DatePicker x:Name="TxDate" HorizontalAlignment="Stretch" Margin="0,0,0,12"/>
+
+            <ui:TextBox x:Name="NoteBox"
+                        PlaceholderText="Комментарий"
+                        MaxLength="60"
+                        Height="70"
+                        HorizontalAlignment="Stretch"
+                        AcceptsReturn="False"/>
+
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <ui:Button Content="Отмена" Click="Cancel_Click" Width="100" Margin="0,0,8,0"/>
+            <ui:Button x:Name="SaveButton" Content="Сохранить"
+                       Appearance="Primary" Click="Save_Click" Width="100"/>
+        </StackPanel>
+    </Grid>
+</ui:FluentWindow>

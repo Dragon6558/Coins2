@@ -1,0 +1,22 @@
+﻿<UserControl x:Class="Coins.Views.Main.Statistics.Charts.CategoryChartControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             Background="{DynamicResource SystemControlPageBackgroundChromeLowBrush}">
+    <Grid>
+        <lvc:PieChart x:Name="Chart" 
+                      Series="{Binding CategorySeries}" 
+                      LegendPosition="Right"
+                      TooltipPosition="Hidden"
+                      Height="200"
+                      Background="{DynamicResource SystemControlPageBackgroundChromeLowBrush}"/>
+
+        <TextBlock x:Name="EmptyText" 
+                   Text="Нет расходов за этот период" 
+                   VerticalAlignment="Center" 
+                   HorizontalAlignment="Center" 
+                   Visibility="Collapsed" 
+                   Opacity="0.5" 
+                   FontSize="14"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,15 @@
+﻿<Page x:Class="Coins.Views.Main.Statistics.Charts.CashFlowPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+      Title="CashFlowPage" Background="Transparent">
+
+    <Grid Margin="10">
+        <lvc:CartesianChart Series="{Binding CashFlowSeries}" 
+                            XAxes="{Binding XAxes}" 
+                            YAxes="{Binding YAxes}" 
+                            LegendPosition="Top"
+                            Background="{DynamicResource SystemControlPageBackgroundChromeLowBrush}"
+                            TooltipPosition="Top"/>
+    </Grid>
+</Page>

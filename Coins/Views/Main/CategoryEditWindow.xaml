@@ -1,0 +1,195 @@
+﻿<ui:FluentWindow x:Class="Coins.Views.Main.CategoryEditWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:conv="clr-namespace:Coins.Converters"
+                 Title="Категория"
+                 Width="420"
+                 Height="480"
+                 WindowStartupLocation="CenterScreen"
+                 ResizeMode="NoResize"
+                 PreviewKeyDown="Window_PreviewKeyDown"
+                 Loaded="Window_Loaded">
+
+    <Window.Resources>
+
+        <conv:HexToBrushConverter x:Key="HexToBrushConverter"/>
+
+        <DataTemplate x:Key="ColorItemTemplate">
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Center">
+
+                <Border Width="16"
+                        Height="16"
+                        CornerRadius="8"
+                        Margin="0,0,10,0"
+                        Background="{Binding Brush}"/>
+
+                <TextBlock Text="{Binding Title}"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </DataTemplate>
+
+    </Window.Resources>
+
+    <Grid Margin="24">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Настройки категории"
+                   FontSize="24"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+
+            <!-- Название -->
+
+            <StackPanel Margin="0,0,0,12">
+
+                <TextBlock Text="Название категории"
+                           FontSize="12"
+                           Opacity="0.7"
+                           Margin="0,0,0,4"/>
+
+                <ui:TextBox x:Name="NameBox"
+                            PlaceholderText="Введите название"
+                            MaxLength="60"
+                            TextChanged="NameBox_TextChanged"/>
+            </StackPanel>
+
+            <!-- Иконка + цвет -->
+
+            <Grid Margin="0,0,0,12">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Иконка -->
+
+                <StackPanel>
+
+                    <TextBlock Text="Иконка"
+                               FontSize="12"
+                               Opacity="0.7"
+                               Margin="0,0,0,4"/>
+
+                    <ComboBox x:Name="IconBox"
+                              SelectionChanged="ComboBox_SelectionChanged"
+                              MaxDropDownHeight="250">
+
+                        <ComboBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="5"/>
+                            </ItemsPanelTemplate>
+                        </ComboBox.ItemsPanel>
+
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+
+                                <ui:FontIcon Glyph="{Binding Glyph}"
+                                             FontSize="20"
+                                             Margin="5"
+                                             ToolTip="{Binding Title}"/>
+
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+
+                    </ComboBox>
+
+                </StackPanel>
+
+                <!-- Цвет -->
+
+                <StackPanel Grid.Column="2">
+
+                    <TextBlock Text="Цвет"
+                               FontSize="12"
+                               Opacity="0.7"
+                               Margin="0,0,0,4"/>
+
+                    <ComboBox x:Name="ColorBox"
+                              ItemTemplate="{StaticResource ColorItemTemplate}"
+                              SelectionChanged="ComboBox_SelectionChanged"/>
+
+                </StackPanel>
+
+            </Grid>
+
+            <!-- Предпросмотр -->
+
+            <TextBlock Text="Предпросмотр"
+                       FontSize="12"
+                       Opacity="0.6"
+                       Margin="0,0,0,6"/>
+
+            <Border Height="74"
+                    CornerRadius="12"
+                    Padding="16"
+                    Background="{Binding SelectedItem.Hex,
+                                         ElementName=ColorBox,
+                                         Converter={StaticResource HexToBrushConverter}}">
+
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center">
+
+                    <ui:FontIcon Glyph="{Binding SelectedItem.Glyph, ElementName=IconBox}"
+                                 Foreground="White"
+                                 FontSize="28"
+                                 Margin="0,0,16,0"/>
+
+                    <StackPanel VerticalAlignment="Center">
+
+                        <TextBlock Text="{Binding Text,
+                                                  ElementName=NameBox,
+                                                  TargetNullValue='Название'}"
+                                   FontWeight="Bold"
+                                   FontSize="18"
+                                   Foreground="White"/>
+
+                        <TextBlock Text="Пример отображения"
+                                   FontSize="12"
+                                   Foreground="#CCFFFFFF"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+
+        <!-- Кнопки -->
+
+        <Grid Grid.Row="2"
+              Margin="0,20,0,0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <ui:Button Content="Отмена"
+                       Click="Cancel_Click"
+                       HorizontalAlignment="Stretch"/>
+
+            <ui:Button x:Name="SaveButton"
+                       Grid.Column="2"
+                       Content="Сохранить"
+                       Appearance="Primary"
+                       Click="Save_Click"
+                       HorizontalAlignment="Stretch"/>
+
+        </Grid>
+
+    </Grid>
+
+</ui:FluentWindow>

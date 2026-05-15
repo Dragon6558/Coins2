@@ -1,0 +1,39 @@
+﻿<ui:FluentWindow x:Class="Coins.Views.Auth.AuthWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Coins" Height="500" Width="400"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,30">
+            <TextBlock Text="Регистрация" FontSize="28" FontWeight="SemiBold"
+                       Margin="0,0,0,8" HorizontalAlignment="Center"/>
+            <TextBlock Text="Создайте аккаунт или" FontSize="14" Foreground="Gray" HorizontalAlignment="Center"/>
+            <TextBlock Text="войдите в существующий на этом устройстве" FontSize="14" Foreground="Gray" HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+            <ui:TextBlock Text="Электронная почта (Логин)"></ui:TextBlock>
+            <ui:TextBox x:Name="EmailBox" Margin="0,0,0,12"/>
+            <ui:TextBlock Text="Пароль"></ui:TextBlock>
+            <ui:PasswordBox x:Name="PasswordBox" Margin="0,0,0,12"/>
+            <ui:TextBlock Text="Подтвердите пароль"></ui:TextBlock>
+            <ui:PasswordBox x:Name="ConfirmPasswordBox"
+                            Visibility="Collapsed" Margin="0,0,0,12"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,20,0,0">
+            <ui:Button Content="Войти" HorizontalAlignment="Stretch"
+                       Appearance="Primary" Click="LoginClick" Margin="0,0,0,10"/>
+            <ui:Button Content="Зарегистрироваться" HorizontalAlignment="Stretch"
+                       Click="RegisterClick"/>
+        </StackPanel>
+    </Grid>
+</ui:FluentWindow>
